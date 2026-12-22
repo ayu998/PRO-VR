@@ -1,0 +1,32 @@
+# ===== PRIVATE — never commit / upload these =====
+
+# Electron/Chromium profile: real logins, cookies, sessions, cache
+electron/user-data/
+
+# Android release signing key (keep a private backup — losing it means future APKs can't install over old ones)
+android/keystore/
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# ===== Large local runtimes / toolchains / build output (not source) =====
+electron-runtime/
+tools/android/toolchain/
+android/build/
+
+# Built Windows installer (143 MB, over GitHub's 100 MB file limit — attach to a GitHub Release instead)
+download/*.exe
+
+# Generated Netlify upload folder (rebuilt by the build scripts; contains the 143 MB installer)
+netlify-site/
+
+# Old local backup of the app (not used by the build)
+index.backup.html
+
+# ===== Python / OS / editor junk =====
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
