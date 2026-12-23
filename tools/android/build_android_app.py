@@ -36,7 +36,7 @@ OUT_APK = os.path.join(DOWNLOAD, "Pro-VR-Android.apk")
 KEYSTORE = os.path.join(ANDROID, "keystore", "provr-release.keystore")
 KS_ALIAS = "provr"
 KS_PASS = "provr-release-2026"
-VERSION_NAME = "1.0.7"
+VERSION_NAME = "1.0.8"
 
 
 def die(msg):

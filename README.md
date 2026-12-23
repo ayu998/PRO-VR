@@ -7,7 +7,7 @@ Apne phone ya Windows laptop ko VR headset jaisa banao — floating YouTube / Br
 ## 📥 App download kaise kare
 
 ### 📱 Android app (APK)
-- **Seedha download:** [`download/Pro-VR-Android.apk`](download/Pro-VR-Android.apk) (v1.0.7, ~0.45 MB, Android 7.0+)
+- **Seedha download:** [`download/Pro-VR-Android.apk`](download/Pro-VR-Android.apk) (v1.0.8, ~0.45 MB, Android 7.0+)
 - **Website se:** [download.html](download.html) → **Pro VR for Android** → **⬇ Download Pro VR for Android (.apk)**
 - **GitHub Pages** (on hone ke baad): https://ayu998.github.io/PRO-VR/download.html
 
@@ -46,16 +46,16 @@ Apne phone ya Windows laptop ko VR headset jaisa banao — floating YouTube / Br
 
 ### 📱 Phone / Android par
 
-1. **Start** dabao → translucent **🏠 Main screen** khulti hai.
-2. Tile tap karo — **wahi Main screen us app ki window ban jaati hai** (naya alag window nahi khulta, jagah aur size wahi rehta hai):
+1. **Start** dabao → translucent **🏠 Main screen** khulti hai (yehi aapka Home screen hai).
+2. Tile tap karo — app **Main screen ki exact jagah** (wahi position, size aur zoom) par khulta hai aur Main screen uske peeche wait karti hai (delete / convert nahi hoti):
    - **▶ YouTube** → welcome video ke saath YouTube window
    - **🦁 Brave** → Brave search window
    - **PS5 cast** → Mac / PC se cast karne ke liye
-   - Agar wo app pehle se open (ya minimized) hai → wahi app Main screen ki jagah par aa jaata hai, video / cast state bana rehta hai.
-3. **Search bar** me website ya search likho → **Go** → wahi Main screen Brave window ban jaati hai (agar Brave pehle se open hai to wahi Brave results ke saath aa jaata hai).
-4. **Taskbar** se open apps switch / minimize / restore karo; **⌂ Home** dabane par nayi Main screen milti hai.
-5. Window ke header me **— □ ✕** = minimize, maximize / restore, close.
-6. Main screen ke andar finger se **upar / niche swipe** karo → tiles scroll hote hain.
+   - Agar wo app pehle se open (ya minimized) hai → wahi app (video / cast state ke saath) Main ki jagah par wapas aa jaata hai, duplicate nahi banta.
+3. App ko **— (minimize)** ya **✕ (close)** karo → **wahi Main screen** turant wapas front par aa jaati hai, usi jagah par jahan aapne chhoda tha. Taskbar me minimized app dikhti hai, tap karke wapas kholo.
+4. **Search bar** me website ya search likho → **Go / Enter** → Brave app Main ki jagah par khulta hai (ya pehle se open Brave wahi results ke saath wapas aata hai); Main screen intact rehti hai.
+5. **⌂ Home** dabane par Main screen front par aa jaati hai (apps peeche khule rehte hain); **＋ Main screen** se aur Main screens add karo.
+6. Window ke header me **— □ ✕** = minimize, maximize / restore, close. Main screen ke andar finger se **upar / niche swipe** karo → tiles scroll hote hain.
 
 **Touch controls**
 - **One-finger drag** = window move karo
@@ -68,12 +68,12 @@ Apne phone ya Windows laptop ko VR headset jaisa banao — floating YouTube / Br
 
 ### 💻 Windows laptop par
 
-1. **Start** dabao → **🏠 Main screen** khulti hai.
-2. **▶ YouTube** ya **🦁 Brave** tile click karo → **wahi Main screen us app ki window ban jaati hai** (naya window nahi khulta); app pehle se open ho to wahi Main screen ki jagah par aa jaata hai.
-3. **Search bar** me kuch likh ke **Enter / Go** dabao → wahi Main screen Brave ban jaati hai (ya khuli hui Brave us jagah par aakar search karti hai).
-4. Window ke top-right **— □ ✕** = minimize, maximize / restore, close. Minimize ki hui apps Main screen taskbar se wapas kholo; **Home** key se nayi Main screen.
+1. **Start** dabao → **🏠 Main screen** khulti hai (yehi aapka Home screen hai).
+2. **▶ YouTube** ya **🦁 Brave** tile click karo → app wall par Main ke **bagal me** khulta hai aur Main screen wall par apni jagah par bani rehti hai; app pehle se open ho to wahi app front par aa jaata hai (duplicate nahi banta).
+3. **Search bar** me kuch likh ke **Enter / Go** dabao → Brave screen wall par khulti hai (ya khuli hui Brave wahi search karti hai); Main screen par hi rehti hai.
+4. Window ke top-right **— □ ✕** = minimize, maximize / restore, close. Minimize ya close karte hi **Main screen wapas active** ho jaati hai; minimize ki hui apps Main screen taskbar se wapas kholo.
 5. **Interact mode:** window ke andar click karo ya **F** dabao → real page me mouse / keyboard / login kaam karega. **Esc** ya **Done** se wapas 3D me.
-6. **Home** key (ya taskbar me **⌂ Home**) → kabhi bhi Main screen par wapas.
+6. **Home** key (ya taskbar me **⌂ Home**) → kabhi bhi Main screen par wapas; khuli apps wall par peeche rehti hain.
 7. **🎥 Room / Space:** **V** dabao ya menu se badlo; Room ke liye camera Allow karo.
 8. **🎤 Voice:** mic dabao aur bolo — "open YouTube lofi songs", "open github.com", "search quantum physics".
 9. **✋ Hands:** webcam ke saamne haath dikhao — pinch = click, pinch + drag = move, open palm slide = scroll.

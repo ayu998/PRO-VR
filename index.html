@@ -873,7 +873,7 @@ html:not(.desk) .panel.mainwin .mTask,html:not(.desk) .panel.mainwin .mHomeB,htm
         <a class="dlBtn" href="download/Pro-VR-Setup.exe" download>⬇ Download for Windows</a>
         <a class="dlMore" href="download.html">What's inside &amp; how to install →</a>
       </div>
-      <span class="dlMeta">Windows 10 / 11 · 64-bit · 143 MB · v1.0.6 · no admin needed · installs with Desktop + Start Menu shortcuts</span>
+      <span class="dlMeta">Windows 10 / 11 · 64-bit · 143 MB · v1.0.8 · no admin needed · installs with Desktop + Start Menu shortcuts</span>
     </div>
     <div id="apkCard" class="dlCard" hidden>
       <b class="dlT">📱 Get the Pro VR Android app</b>
@@ -882,11 +882,11 @@ html:not(.desk) .panel.mainwin .mTask,html:not(.desk) .panel.mainwin .mHomeB,htm
         <a class="dlBtn" href="download/Pro-VR-Android.apk" download>⬇ Download for Android (.apk)</a>
         <a class="dlMore" href="download.html#android">How to install →</a>
       </div>
-      <span class="dlMeta">Android 7.0+ · v1.0.6 · allow “Install unknown apps” once</span>
+      <span class="dlMeta">Android 7.0+ · v1.0.8 · allow “Install unknown apps” once</span>
     </div>
     <p class="only-touch">Turn your phone into a Quest-style mixed-reality headset: live room passthrough, hand control, and <b>as many floating YouTube &amp; Brave screens as you want</b> — with <b>voice search</b> instead of a keyboard.</p>
     <ul class="only-touch">
-      <li><b>Start opens the translucent 🏠 Main screen</b> — tap its <b>▶ YouTube</b> / <b>🦁 Brave</b> tiles to open apps in floating screens, search from its search bar, and switch or minimize apps from its taskbar (swipe up / down inside it to scroll)</li>
+      <li><b>Start opens the translucent 🏠 Main screen</b> — tap its <b>▶ YouTube</b> / <b>🦁 Brave</b> tiles and the app opens in the Main screen's place while Main waits behind it; minimize or close the app and the same Main screen comes back. Search from its search bar, and switch or minimize apps from its taskbar (swipe up / down inside it to scroll)</li>
       <li>Open this over <b>HTTPS</b> (or localhost) and allow camera, motion, microphone and location</li>
       <li><b>Point</b> with your index finger · <b>pinch</b> to click · <b>pinch + move</b> to place a window anywhere</li>
       <li><b>Slide</b> an open palm or two fingers up / down over a screen to scroll · <b>right-click:</b> point with your index finger and touch your middle fingertip to your thumb for quick actions</li>
@@ -899,8 +899,8 @@ html:not(.desk) .panel.mainwin .mTask,html:not(.desk) .panel.mainwin .mHomeB,htm
       <li><b>Mouse</b> aims the ray · <b>Left click</b> is the trigger · drag a window to move it</li>
       <li><b>Right-drag</b> or <b>W A S D</b> looks around · <b>Wheel</b> zooms the window under the ray</li>
       <li>Click inside a screen or press <b>F</b> for <b>Interact mode</b> — real mouse &amp; keyboard <b>and webcam hand gestures</b> inside the real YouTube / Brave page (login works!). In real YouTube, <b>fullscreen fills only the YouTube window</b> (the Pro VR top bar, other windows and your desktop stay visible) — in normal 3D mode click <b>⛶ Full</b> on the window's button bar and the video fills that floating window while it stays movable and zoomable; in Interact mode press YouTube's fullscreen button and <b>Done</b> keeps the video fullscreen in the floating window. Leave full screen with <b>⤡ Exit full</b>, <b>✕ Exit full screen</b> or <b>Esc</b>. Hand <b>point &amp; hold still = click</b> (skip ad, like, open videos, pause, subtitles, settings, fullscreen), pinch clicks/drags player options and pulls sliders, open palm / two fingers slide scrolls</li>
-      <li><b>🏠 Main screen:</b> a translucent laptop-style home launcher floats in front of you at start — open YouTube, Brave, PS5 cast or any option from its tiles, search from its search bar (opens in a new Brave screen), and switch apps from its taskbar. Add as many Main screens as you like (taskbar <b>＋ Main screen</b>, Menu → <b>＋ New main screen</b> or the tile inside a Main screen)</li>
-      <li><b>Laptop window controls:</b> every screen has <b>— □ ✕</b> at its top-right corner (the Main screen keeps them in its header) — <b>—</b> minimize to the taskbar · <b>□</b> maximize to fill your view / <b>❐</b> restore · <b>✕</b> close. Open screens line up side by side on the wall automatically; apps you open from the Main screen appear next to it</li>
+      <li><b>🏠 Main screen:</b> a translucent laptop-style home launcher floats in front of you at start — open YouTube, Brave, PS5 cast or any option from its tiles, search from its search bar (opens in a new Brave screen), and switch apps from its taskbar. Main stays on the wall as your home screen and apps open next to it; minimizing or closing an app brings Main back to the front. Add as many Main screens as you like (taskbar <b>＋ Main screen</b>, Menu → <b>＋ New main screen</b> or the tile inside a Main screen)</li>
+      <li><b>Laptop window controls:</b> every screen has <b>— □ ✕</b> at its top-right corner (the Main screen keeps them in its header) — <b>—</b> minimize to the taskbar · <b>□</b> maximize to fill your view / <b>❐</b> restore · <b>✕</b> close. Open screens line up side by side on the wall automatically; apps you open from the Main screen appear next to it, and minimizing an app makes the Main screen the active screen again</li>
       <li><b>Back to Main:</b> touch your <b>middle fingertip to your thumb</b> while your index finger stays relaxed / down (not pointing up) — or press the <b>Home</b> key — to leave any screen, Interact mode or a fullscreen video and jump back to the Main screen</li>
       <li><b>Dock (bottom):</b> 🏠 Main · + YouTube · + Brave · PS5 · 🗂 Screens · 🎤 Voice · Draw · Pop · 3D · Menu — add as many screens as you like</li>
       <li><b>🎤 Voice (G):</b> “open YouTube &lt;topic&gt;”, “open &lt;website&gt;”, “search &lt;anything&gt;”, “zoom in / zoom out”, “new Brave screen”, “close screen”, “go back”…</li>
@@ -1087,7 +1087,7 @@ async function loadWeather(){
 
 /* ---------- shared window / panel placement & phone fitting ---------- */
 const wins = [];            // every floating app window (youtube / chrome / ps5)
-let winSeq = 0, deskActive = null, lastFront = null;
+let winSeq = 0, deskActive = null, lastFront = null, resettingAll = false;
 let layoutDirty = true;
 function place(o, dir, dist){
   const v = dir.clone().normalize();
@@ -1334,7 +1334,7 @@ function syncTaskbars(){
     tasks._sig = sig;
     tasks.innerHTML = list.length ? list.map(x => {
       const label = WIN_LABEL[x.w.kind] || x.w.kind, cls = (x.hid ? 'min' : 'on') + (x.mx ? ' max' : '') + (x.active ? ' act' : '');
-      const tip = label + ' — ' + (x.hid ? 'minimized · click to restore' : x.mx ? 'maximized · click to minimize' : 'open · click to minimize');
+      const tip = label + ' — ' + (x.hid ? 'minimized · click to restore' : !x.active ? 'open · click to bring to front' : x.mx ? 'maximized · click to minimize' : 'open · click to minimize');
       return `<button class="mTask ${cls}" data-act="task" data-id="${x.w.id}" title="${wEsc(tip)}"><b>${kindIcon(x.w.kind)}</b><span>${wEsc(label)}</span><i></i></button>`;
     }).join('') : '<span class="mEmpty">No app windows yet — open an app above</span>';
   });
@@ -2051,8 +2051,8 @@ function mainMarkup(w){
   ];
   return `<div class="mhead"><div class="mtitle"><b>🏠 Pro VR</b><span class="mtag">MAIN SCREEN</span></div><span class="mhClock">--:--</span>${WCTL_HTML}</div>
     <div class="mbody">
-      <div class="mSearch"><input class="mQ" placeholder="Search with Brave or type a website…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search"><button class="mGoB" data-act="mGo" title="Open in Brave — this screen becomes Brave">Go</button></div>
-      <div class="mSec"><span>Apps</span><i>opens in this screen — Home brings Main back</i></div>
+      <div class="mSearch"><input class="mQ" placeholder="Search with Brave or type a website…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search"><button class="mGoB" data-act="mGo" title="Open in Brave — Main screen stays as Home">Go</button></div>
+      <div class="mSec"><span>Apps</span><i>opens from Main — minimize the app to come back here</i></div>
       <div class="mGrid mApps">
         ${apps.map(([k, cls, ic, name, sub]) => `<button class="mTile ${cls}" data-act="mOpen" data-kind="${k}" title="Open ${name}"><b>${ic}</b><span>${name}<small>${sub}</small></span></button>`).join('')}
         <button class="mTile nm" data-act="mNew" data-kind="main" title="Add another Main screen"><b>＋</b><span>New main screen<small>Add another translucent home launcher</small></span></button>
@@ -2073,7 +2073,7 @@ function navInput(w, text){
   if (!v){ toast('Say or type a website or search'); return; }
   if (w.kind === 'youtube') ytOpenInput(w, v, false); else chAddr(w, v);
 }
-/* per-kind state + panel HTML (used by makeWindow and by the Main → app conversion) */
+/* per-kind state + panel HTML (used by makeWindow) */
 function prepWinKind(w, opts = {}){
   const kind = w.kind;
   w.opts = opts;
@@ -2104,7 +2104,7 @@ function addPanelChrome(o, kind){
   if (kind !== 'main') o.element.insertAdjacentHTML('beforeend', WCTL_HTML);   // laptop caption buttons: — □ ✕ (top-right; the Main screen has its own inside its header)
   if (isDesk){ const fb = o.element.querySelector('.bbar [data-act="flat"]'); if (fb) fb.textContent = '🖱 Interact'; }
 }
-/* inputs, webview and content wiring for a freshly created or just-converted window */
+/* inputs, webview and content wiring for a freshly created window */
 function wireWindow(w, opts = {}){
   const o = w.o; if (!o) return;
   if (w.kind === 'youtube' || w.kind === 'chrome'){
@@ -2151,7 +2151,7 @@ function addWindow(kind, opts = {}){
   kind = WIN_DEF[kind] ? kind : 'chrome';
   if (kind === 'ps5'){
     const ex = wins.find(w => w.kind === 'ps5');
-    if (ex){ ex.o.element.hidden = false; front(ex.o); if (!castV.srcObject) toast('PS5 cast — open the cast page on your Mac, then Menu → PS5 cast → type the code'); return ex; }
+    if (ex){ ex.o.element.hidden = false; if (!isDesk) hideMainsForApp(ex); front(ex.o); if (!castV.srcObject) toast('PS5 cast — open the cast page on your Mac, then Menu → PS5 cast → type the code'); return ex; }
   }
   const w = makeWindow(kind, opts), o = w.o;
   if (opts.hidden){ o.element.hidden = true; w.fresh = true; }
@@ -2162,6 +2162,7 @@ function addWindow(kind, opts = {}){
   } else {
     w.fresh = false; phoneFitDefault(o);
     place(o, flatFwd(), o.userData.dist);
+    if (kind !== 'main') hideMainsForApp(w);   // phone: a new app opens over the Main screen; Main comes back when the app is minimized / closed
     front(o);
   }
   if (!opts.silent) toast(kind === 'main' ? '🏠 Main screen added — tap its tiles or taskbar to open and switch apps' : '🪟 ' + WIN_LABEL[kind] + ' screen added' + (isDesk ? ' — click it and press F (or double-click) to use the page' : ' — pinch-drag to move it'));
@@ -2170,6 +2171,7 @@ function addWindow(kind, opts = {}){
 }
 function closeWindow(o){
   const w = winOf(o); if (!w) return;
+  const wasActive = isDesk ? (deskActive === o) : (lastFront === o);
   if (flatO === o) flatOff();
   if (wvFs && wvFs.o === o) setWvFull(o, false);
   if (drag && drag.o === o) endDrag();
@@ -2186,17 +2188,23 @@ function closeWindow(o){
     if (!deskActive || !isWin(deskActive) || !wins.some(x => x.o === deskActive)) deskActive = pickDeskActive();
   }
   layoutDirty = true; syncDock();
+  if (!resettingAll && w.kind !== 'main'){
+    // closing an app brings the Main screen back when it was the screen you were using (or the last app left)
+    const otherApp = wins.some(x => x.kind !== 'main' && !x.o.element.hidden);
+    if (wasActive || !otherApp) returnToMain(w);
+  }
 }
 function resetWindows(){
-  for (const w of wins.slice()) closeWindow(w.o);
+  resettingAll = true;
+  try { for (const w of wins.slice()) closeWindow(w.o); } finally { resettingAll = false; }
   if (isDesk){
-    // laptop (v1.0.5): the translucent Main screen launcher is the home screen; tapping an app tile turns the Main screen into that app on the wall
+    // laptop: the translucent Main screen launcher is the home screen; apps open from it onto the wall and Main stays in place
     info.element.hidden = true;
     const m = addWindow('main', {silent: true});
     deskArrangeVisible();
     deskActive = m.o;
   } else {
-    // phone (v1.0.6/7): the translucent Main screen launcher is the home screen here too — tapping a tile turns the Main screen itself into YouTube / Brave
+    // phone: the translucent Main screen launcher is the home screen; apps open on top of it and minimizing an app brings Main back
     addWindow('main', {silent: true});
   }
   layoutDirty = true; syncDock();
@@ -2251,7 +2259,13 @@ function currentUrlOf(w){
 function openInWindow(kind, url){
   let w = wins.filter(x => x.kind === kind).pop();
   if (!w){ w = addWindow(kind, {url, silent: true}); }
-  else { front(w.o); if (url){ if (kind === 'youtube') ytOpenInput(w, url, false); else chAddr(w, url); } }
+  else {
+    if (!isDesk && kind !== 'main'){
+      if (w.o.element.hidden) restoreWindow(w); else hideMainsForApp(w);   // phone: Main tucks behind the app and returns when it is minimized
+    }
+    front(w.o);
+    if (url){ if (kind === 'youtube') ytOpenInput(w, url, false); else chAddr(w, url); }
+  }
   return w;
 }
 
@@ -2345,8 +2359,14 @@ function minimizeWindow(o){
       if (vis.length) front(vis[vis.length - 1].o);
     }
   }
+  if (w.kind !== 'main'){
+    returnToMain(w);
+    layoutDirty = true; syncDock();
+    toast('— ' + (WIN_LABEL[w.kind] || 'Window') + ' minimized — Main screen is back · restore it from the Main taskbar', 3400);
+    return true;
+  }
   layoutDirty = true; syncDock();
-  toast('— ' + (WIN_LABEL[w.kind] || 'Window') + ' minimized' + (w.kind === 'main' ? ' — press Home or dock 🏠 Main to bring it back' : ' — click its button in the Main screen taskbar to restore'), 3400);
+  toast('— ' + (WIN_LABEL[w.kind] || 'Window') + ' minimized — press Home or dock 🏠 Main to bring it back', 3400);
   return true;
 }
 function restoreWindow(w){
@@ -2358,6 +2378,7 @@ function restoreWindow(w){
     front(o);
     if (o.userData.maxed) applyWinMax(o);   // a maximized window comes back maximized
   } else {
+    if (w.kind !== 'main') hideMainsForApp(w);   // phone: Main tucks behind the restored app and comes back when it is minimized again
     front(o);
   }
   layoutDirty = true; syncDock();
@@ -2365,20 +2386,33 @@ function restoreWindow(w){
 }
 function toggleTask(w){
   if (!w || !w.o) return false;
-  if (w.o.element.hidden) return restoreWindow(w);
-  return minimizeWindow(w.o);
+  const o = w.o;
+  if (o.element.hidden) return restoreWindow(w);
+  const activeO = isDesk ? deskActive : lastFront;
+  if (o === activeO) return minimizeWindow(o);
+  // visible but not the screen in use (e.g. an app peeking behind Main on a phone): bring it to the front instead of hiding it
+  if (isDesk) front(o);
+  else if (w.kind === 'main') front(o);
+  else {
+    const visMains = mainWins().filter(m => !m.o.element.hidden);
+    const m = (lastFront && isWin(lastFront) && winOf(lastFront).kind === 'main' && !lastFront.element.hidden) ? winOf(lastFront) : (visMains[visMains.length - 1] || null);
+    return !!showAppWindow(w, m, {silent: true});
+  }
+  layoutDirty = true; syncDock();
+  return true;
 }
-/* ---------- v1.0.7: tapping an app tile turns the tapped Main screen itself into that app window (no extra window) ---------- */
-function frontMainWin(){   // the Main screen a tile tap / search converts: the active one if it is a Main, else the latest visible Main
+/* ---------- v1.0.8: the Main screen is the home screen — it stays Main; apps open from it (on top on phones / on the wall on laptops) and minimizing an app brings Main back ---------- */
+function frontMainWin(){   // the Main screen that launched a tile tap / search: the active one if it is a Main, else the latest visible Main
   const ok = w => !!(w && w.kind === 'main' && w.o && !w.o.element.hidden);
   if (isDesk && ok(winOf(deskActive))) return winOf(deskActive);
   if (!isDesk && ok(winOf(lastFront))) return winOf(lastFront);
   const vis = mainWins().filter(ok);
   return vis[vis.length - 1] || null;
 }
-function winSlotOf(o){   // phone: remember the exact slot so the converted / adopted window lands right where the Main screen was
+function winSlotOf(o){   // phone: remember the exact slot (position, zoom, roll, maximized) so an app opened from a Main / the returning Main lands right where it was
   return {pos: o.position.clone(), quat: o.quaternion.clone(), dist: o.userData.dist, baseDist: o.userData.baseDist,
-    frac: o.userData.frac, hfrac: o.userData.hfrac, fitCustom: o.userData.fitCustom, roll: o.userData.roll || 0, maxed: o.userData.maxed || null};
+    frac: o.userData.frac, hfrac: o.userData.hfrac, fitCustom: o.userData.fitCustom, roll: o.userData.roll || 0, maxed: o.userData.maxed || null,
+    land: W > H};
 }
 function applyWinSlot(o, s){
   if (!o) return;
@@ -2391,63 +2425,64 @@ function applyWinSlot(o, s){
   else { o.element.classList.remove('maxed'); phoneApply(o); }
   syncWinCtl(o);
 }
-function beforeMainGone(mainW){
-  const o = mainW.o;
-  if (flatO === o) flatOff();
-  if (drag && drag.o === o) endDrag();
-  if (touchPinch && touchPinch.o === o) touchPinch = null;
-  if (hoverEl && o.element.contains(hoverEl)) setHover(null);
-  if (wvFs && wvFs.o === o) setWvFull(o, false);
+/* phone: put a returning Main screen back into its saved slot — if the phone was rotated while the app was open, keep the user's zoom / roll
+   but refit defaults and centre for the new orientation; otherwise just keep it inside the visible screen area */
+function applyHomeSlot(o, slot){
+  if (isDesk || !slot) return;
+  applyWinSlot(o, slot);
+  if (slot.land !== undefined && slot.land !== (W > H)){
+    if (!o.userData.fitCustom) phoneFitDefault(o);
+    if (o.userData.maxed) applyWinMax(o); else phoneClampPanel(o, W / 2, H / 2);
+  } else phoneKeepOnScreen(o);
 }
 function appToast(kind, verb){
   return (kind === 'youtube' ? '▶ ' : kind === 'chrome' ? '🦁 ' : kind === 'ps5' ? '🎮 ' : '') + (WIN_LABEL[kind] || 'App') + ' ' + verb;
 }
-/* Main → app in place: same panel object, same slot / size; only the body and the wire change */
-function convertMainToApp(mainW, kind, opts = {}){
-  if (!mainW || mainW.kind !== 'main' || !mainW.o) return null;
-  kind = WIN_DEF[kind] && kind !== 'main' ? kind : 'chrome';
-  const o = mainW.o;
-  beforeMainGone(mainW);
-  const slot = isDesk ? null : winSlotOf(o);
-  o.element.classList.remove('mainwin', 'aim', 'held', 'flatFocus', 'ytBrowseOn');
-  mainW.kind = kind; mainW.fresh = false;
-  o.userData.kind = kind;
-  o.element.innerHTML = prepWinKind(mainW, opts);
-  addPanelChrome(o, kind);
-  wireWindow(mainW, opts);
+/* phone: tuck the visible Main screen(s) behind an app — they are never converted or deleted; the slot is saved so Main returns in the
+   same place when the app is minimized. Desktop: nothing to hide, Main simply stays on the wall. */
+function hideMainsForApp(appW, mainW){
+  if (isDesk) return;
+  // tuck the Main screen the app was launched from (or the one in front); any other Main screens the user opened stay where they are
+  let target = (mainW && mainW.kind === 'main' && mainW.o && !mainW.o.element.hidden) ? mainW : null;
+  if (!target){
+    const vis = mainWins().filter(m => !m.o.element.hidden);
+    target = vis.find(m => m.o === lastFront) || vis[vis.length - 1] || null;
+  }
+  if (!target) return;
+  target.o.userData.homeSlot = winSlotOf(target.o);
+  target.o.userData.homeHidden = true;
+  target.o.element.hidden = true;
+  if (appW) appW.homeMainId = target.id;
+}
+function homeMainFor(fromW){
+  const mains = mainWins();
+  if (!mains.length) return null;
+  if (fromW && fromW.homeMainId){ const byId = mains.find(m => m.id === fromW.homeMainId); if (byId) return byId; }
+  const tucked = mains.filter(m => m.o.userData.homeHidden);
+  if (tucked.length) return tucked[tucked.length - 1];
+  const vis = mains.filter(m => !m.o.element.hidden);
+  if (vis.length){
+    const active = isDesk ? winOf(deskActive) : winOf(lastFront);
+    return (active && vis.indexOf(active) >= 0) ? active : vis[vis.length - 1];
+  }
+  return mains[mains.length - 1];
+}
+/* bring the Main screen back (minimize / close an app); creates a fresh Main only if every Main screen was deleted */
+function returnToMain(fromW){
+  let m = homeMainFor(fromW);
+  if (!m) m = addWindow('main', {silent: true});
+  const o = m.o, slot = o.userData.homeSlot;
+  o.element.hidden = false; m.fresh = false; o.userData.homeHidden = false; o.userData.homeSlot = null;
   if (isDesk){
-    front(o);               // active screen + caption state
-    deskArrangeVisible();   // re-tidy the wall (it also re-fits a maximized window)
+    front(o);
+    deskArrangeVisible();
     deskActive = o;
   } else {
-    front(o);               // bring to front (pushes the other phone windows back)
-    applyWinSlot(o, slot);  // …then restore the Main screen's exact slot (position, zoom, roll, maximized)
+    front(o);
+    applyHomeSlot(o, slot);   // back in the exact place it was tucked away from
   }
   layoutDirty = true; syncDock();
-  if (!opts.silent) toast(appToast(kind, 'opened in this screen'));
-  return mainW;
-}
-/* that app is already open (visible or minimized): move it into the tapped Main screen's slot and close the Main silently */
-function adoptIntoMainSlot(mainW, ex, opts = {}){
-  if (!mainW || !ex || !ex.o || !mainW.o) return ex || null;
-  const kind = ex.kind, mo = mainW.o, eo = ex.o;
-  beforeMainGone(mainW);
-  if (flatO === eo) flatOff();
-  if (drag && drag.o === eo) endDrag();
-  const slot = isDesk ? null : winSlotOf(mo);
-  closeWindow(mo);           // the tapped Main screen goes away silently
-  eo.element.hidden = false; ex.fresh = false;
-  if (isDesk){
-    front(eo);
-    deskArrangeVisible();
-    deskActive = eo;
-  } else {
-    front(eo);
-    applyWinSlot(eo, slot);
-  }
-  layoutDirty = true; syncDock();
-  if (!opts.silent) toast(appToast(kind, 'brought into this screen'));
-  return ex;
+  return m;
 }
 function pickExisting(kind, mainW){
   const same = wins.filter(w => w.kind === kind && w !== mainW);
@@ -2455,17 +2490,53 @@ function pickExisting(kind, mainW){
   const vis = same.filter(w => !w.o.element.hidden);
   return vis.find(w => w.o === lastFront || w.o === deskActive) || vis[vis.length - 1] || same[same.length - 1];
 }
+/* bring an existing app window forward (restoring it if minimized). Phone: into the Main screen's slot with Main tucked behind;
+   Desktop: it joins the wall next to Main, which stays visible. */
+function showAppWindow(w, mainW, opts = {}){
+  const o = w.o, wasHidden = !!o.element.hidden;
+  if (flatO === o) flatOff();
+  if (drag && drag.o === o) endDrag();
+  o.element.hidden = false; w.fresh = false;
+  if (isDesk){
+    front(o);
+    deskArrangeVisible();
+    deskActive = o;
+  } else {
+    const slot = mainW && mainW.o && mainW.kind === 'main' ? winSlotOf(mainW.o) : null;
+    hideMainsForApp(w, mainW);
+    front(o);
+    if (slot) applyWinSlot(o, slot);
+  }
+  layoutDirty = true; syncDock();
+  if (!opts.silent) toast(appToast(w.kind, (wasHidden ? 'restored' : 'opened') + ' — minimize it to return to Main screen'));
+  return w;
+}
 function openAppFromMain(kind, mainW){
   if (!WIN_DEF[kind]) kind = 'chrome';
   if (kind === 'main') return addWindow('main', {silent: true});
-  if (mainW && (mainW.kind !== 'main' || !mainW.o)) mainW = null;
+  if (mainW && (mainW.kind !== 'main' || !mainW.o || mainW.o.element.hidden)) mainW = null;
   if (!mainW) mainW = frontMainWin();
   if (mainW){
     const ex = pickExisting(kind, mainW);
-    if (ex) return adoptIntoMainSlot(mainW, ex);
-    return convertMainToApp(mainW, kind);
+    if (ex) return showAppWindow(ex, mainW);
+    let w;
+    if (isDesk){
+      w = addWindow(kind, {silent: true});
+      if (w){ front(w.o); deskArrangeVisible(); deskActive = w.o; }
+    } else {
+      // phone: create the app window in the Main screen's exact slot; Main stays intact underneath until this app is minimized/closed
+      const slot = winSlotOf(mainW.o);
+      w = addWindow(kind, {silent: true, hidden: true});
+      w.o.element.hidden = false; w.fresh = false;
+      hideMainsForApp(w, mainW);
+      front(w.o);
+      applyWinSlot(w.o, slot);
+      layoutDirty = true; syncDock();
+    }
+    toast(appToast(kind, 'opened — minimize it to return to Main screen'));
+    return w;
   }
-  // no Main screen around (API / voice): old behaviour — restore or open a separate app screen
+  // no Main screen around (API / voice): classic behaviour — restore or open a separate app screen
   const same = wins.filter(w => w.kind === kind), hid = same.filter(w => w.o.element.hidden);
   let w;
   if (hid.length){
@@ -2483,12 +2554,25 @@ function openAppFromMain(kind, mainW){
 function mainSearch(text, mainW){
   const v = String(text || '').trim();
   if (!v){ toast('Type something to search Brave, or a website'); return null; }
-  if (mainW && (mainW.kind !== 'main' || !mainW.o)) mainW = null;
+  if (mainW && (mainW.kind !== 'main' || !mainW.o || mainW.o.element.hidden)) mainW = null;
   if (!mainW) mainW = frontMainWin();
   let w = null;
   if (mainW){
     const ex = pickExisting('chrome', mainW);
-    w = ex ? adoptIntoMainSlot(mainW, ex, {silent: true}) : convertMainToApp(mainW, 'chrome', {silent: true});
+    if (ex) w = showAppWindow(ex, mainW, {silent: true});
+    else if (isDesk){
+      w = addWindow('chrome', {silent: true});
+      if (w){ front(w.o); deskArrangeVisible(); deskActive = w.o; }
+    } else {
+      // phone: Brave opens in the Main screen's slot; Main stays intact and returns when Brave is minimized/closed
+      const slot = winSlotOf(mainW.o);
+      w = addWindow('chrome', {silent: true, hidden: true});
+      w.o.element.hidden = false; w.fresh = false;
+      hideMainsForApp(w, mainW);
+      front(w.o);
+      applyWinSlot(w.o, slot);
+      layoutDirty = true; syncDock();
+    }
   }
   if (!w) w = addWindow('chrome', {silent: true});
   chAddr(w, v);
@@ -2512,16 +2596,19 @@ function goHome(){
   }
   if (changed && isDesk) deskArrangeVisible();
   const mains = mainWins();
-  let m = null;
+  let m = null, wasHidden = false;
   for (let i = mains.length - 1; i >= 0; i--) if (!mains[i].o.element.hidden){ m = mains[i]; break; }   // latest visible Main screen
-  if (!m && mains.length){   // all Main screens minimized → bring the latest one back
-    m = mains[mains.length - 1]; m.o.element.hidden = false; m.fresh = false;
+  if (!m && mains.length){   // all Main screens minimized / tucked behind an app → bring the latest one back
+    m = mains[mains.length - 1]; m.o.element.hidden = false; m.fresh = false; wasHidden = true;
     if (isDesk) deskArrangeVisible();
   }
   if (!m) m = addWindow('main', {silent: true});   // none left → a fresh Main screen
+  const homeSlot = wasHidden ? m.o.userData.homeSlot : null;
+  m.o.userData.homeHidden = false; m.o.userData.homeSlot = null;
   if (m.o.userData.maxed) applyWinMax(m.o);
   if (isDesk) deskArrangeVisible();   // new / un-hidden Main screen joins the wall cleanly
   front(m.o);
+  if (homeSlot) applyHomeSlot(m.o, homeSlot);   // back in the exact place it was tucked away from
   if (isDesk) deskActive = m.o;
   layoutDirty = true; syncDock();
   toast('🏠 Main screen');
@@ -3108,8 +3195,13 @@ function visibleWin(kind){
   return arr.filter(w => !w.o.element.hidden).pop() || arr[arr.length - 1] || null;
 }
 function ensureKind(kind){
-  const w = visibleWin(kind);
-  if (w){ front(w.o); return w; }
+  let w = visibleWin(kind);
+  if (w){
+    if (w.o.element.hidden){ restoreWindow(w); return w; }   // minimized → bring it back (phone: Main tucks behind)
+    if (!isDesk && kind !== 'main') hideMainsForApp(w);
+    front(w.o);
+    return w;
+  }
   return addWindow(kind, {silent: true});
 }
 function ytTogglePlay(w){
@@ -4636,7 +4728,7 @@ function applyUnit(o, u){
   if (!isDesk && u.f > 0){ o.userData.frac = u.f; o.userData.hfrac = u.hf || .9; o.userData.fitCustom = !!u.fc; }
   place(o, o.position.clone(), o.userData.dist);
 }
-function closeAllWindows(){ for (const w of wins.slice()) closeWindow(w.o); }
+function closeAllWindows(){ resettingAll = true; try { for (const w of wins.slice()) closeWindow(w.o); } finally { resettingAll = false; } }
 function saveLayout(){
   if (!layoutDirty) return;   // only write when something actually changed (saves disk/battery)
   layoutDirty = false;
@@ -5727,7 +5819,7 @@ $('#go').addEventListener('click', async () => {
 /* tiny test hook — lets automated checks inspect state & press buttons (harmless) */
 window.__skv = {
   acts, run, addWindow, closeWindow, closeAllWindows, resetWindows, showAllScreens, bringAllHere, openInWindow,
-  goHome, openAppFromMain, mainSearch, convertMainToApp, adoptIntoMainSlot, mainWins, findWinById, toggleTask, syncTaskbars, minimizeWindow, restoreWindow, applyWinMax, unmaxWindow, toggleWinMax,
+  goHome, openAppFromMain, mainSearch, mainWins, findWinById, toggleTask, syncTaskbars, minimizeWindow, restoreWindow, applyWinMax, unmaxWindow, toggleWinMax,
   startVoice, stopVoice, voiceRoute, setSmooth, layout, phoneApplyAll, phoneRelayout, phoneKeepOnScreen, applyPhoneOrientation, phoneClampPanel, saveLayout, restoreLayout, setWorld, setSpaceScene, setMode,
   flatOn, flatOff, snapshot, addObject, ytOpenInput, ytNewSearch, ytLoad, ytSetBrowse, chAddr, chRender, chHome, chBackFwd, chReload,
   navInput, resizeP, syncDock, handle, deskHandle, focusToggle, hideRing, toggleMenu, toggleHelp, openExternal, braveAppIntent, loadWeather,

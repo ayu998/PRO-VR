@@ -60,7 +60,7 @@ public class MainActivity extends Activity {
     private static final String TAG = "ProVR";
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/index.html?mode=phone";
-    private static final String VER = "1.0.7";
+    private static final String VER = "1.0.8";
     private static final int REQ_PERMS = 41;
     private static final long LOAD_WATCHDOG_MS = 25000;
 

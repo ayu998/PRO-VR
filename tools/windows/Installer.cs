@@ -15,7 +15,7 @@ using Microsoft.Win32;
 static class Installer
 {
     const string AppName = "Pro VR";
-    public const string Version = "1.0.7";
+    public const string Version = "1.0.8";
     const string Publisher = "Pro VR";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ProVR";
 
