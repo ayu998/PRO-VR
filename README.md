@@ -12,7 +12,8 @@ Apne phone ya Windows laptop ko VR headset jaisa banao — floating YouTube / Br
 - **GitHub Pages** (on hone ke baad): https://ayu998.github.io/PRO-VR/download.html
 
 ### 💻 Windows app (Setup.exe)
-- **GitHub Releases:** https://github.com/ayu998/PRO-VR/releases → `Pro-VR-Setup.exe` download karo
+- **Seedha download (GitHub Releases):** [`Pro-VR-Setup.exe`](https://github.com/ayu998/PRO-VR/releases/latest/download/Pro-VR-Setup.exe) (~143.5 MB)
+- **Releases page:** https://github.com/ayu998/PRO-VR/releases
 - **Website se:** [download.html](download.html) → **⬇ Download Pro VR Setup (.exe)**
 - Windows 10 / 11 (64-bit), admin rights ki zarurat nahi.
 
