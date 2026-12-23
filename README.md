@@ -1,91 +1,91 @@
 # Pro VR
 
-Apne phone ya Windows laptop ko VR headset jaisa banao — floating YouTube / Brave screens, camera passthrough, hand tracking aur voice search.
+Turn your phone or Windows laptop into a VR-style headset — floating YouTube / Brave screens, camera passthrough, hand tracking and voice search.
 
 ---
 
-## 📥 App download kaise kare
+## 📥 How to download the app
 
 ### 📱 Android app (APK)
-- **Seedha download:** [`download/Pro-VR-Android.apk`](download/Pro-VR-Android.apk) (v1.0.8, ~0.45 MB, Android 7.0+)
-- **Website se:** [download.html](download.html) → **Pro VR for Android** → **⬇ Download Pro VR for Android (.apk)**
-- **GitHub Pages** (on hone ke baad): https://ayu998.github.io/PRO-VR/download.html
+- **Direct download:** [`download/Pro-VR-Android.apk`](download/Pro-VR-Android.apk) (v1.0.8, ~0.45 MB, Android 7.0+)
+- **From the website:** [download.html](download.html) → **Pro VR for Android** → **⬇ Download Pro VR for Android (.apk)**
+- **GitHub Pages:** https://ayu998.github.io/PRO-VR/download.html
 
 ### 💻 Windows app (Setup.exe)
-- **Seedha download (GitHub Releases):** [`Pro-VR-Setup.exe`](https://github.com/ayu998/PRO-VR/releases/latest/download/Pro-VR-Setup.exe) (~143.5 MB)
+- **Direct download (GitHub Releases):** [`Pro-VR-Setup.exe`](https://github.com/ayu998/PRO-VR/releases/latest/download/Pro-VR-Setup.exe) (~143.5 MB)
 - **Releases page:** https://github.com/ayu998/PRO-VR/releases
-- **Website se:** [download.html](download.html) → **⬇ Download Pro VR Setup (.exe)**
-- Windows 10 / 11 (64-bit), admin rights ki zarurat nahi.
+- **From the website:** [download.html](download.html) → **⬇ Download Pro VR Setup (.exe)**
+- Windows 10 / 11 (64-bit), no admin rights needed.
 
-### 🌐 Bina install (browser me)
-- Phone ya laptop browser me app kholo: https://ayu998.github.io/PRO-VR/ (GitHub Pages on hone ke baad).
-- Browser me basic version chalta hai. **Real YouTube (login + feed) aur real Brave Search** sirf Windows app ke andar chalte hain.
-
----
-
-## 📱 Android app install kaise kare
-
-1. Upar se `Pro-VR-Android.apk` download karo.
-2. Phone me **Files → Downloads** se APK open karo.
-3. Android pooche **"Install unknown apps"** → **Allow** karo → **Install** → **Open**.
-4. Play Protect warning aaye to **More details → Install anyway** dabao.
-5. App khulne par **Start** dabao. Camera permission maange to **Allow** karo (na do to bhi app **Space** world me chalta hai).
-6. Purana Pro VR installed hai to naya APK uske upar direct install ho jayega.
-
-## 💻 Windows app install kaise kare
-
-1. `Pro-VR-Setup.exe` download karo.
-2. Browser bole *"isn't commonly downloaded"* → download item ke **⋯ → Keep** dabao.
-3. Windows **"Windows protected your PC"** dikhaye → **More info → Run anyway** dabao. (Ye normal warning hai kyunki app abhi code-signed nahi hai.)
-4. Installer app install karke Desktop aur Start Menu par **Pro VR** shortcut bana dega.
-5. Uninstall karna ho: **Settings → Apps → Pro VR**.
+### 🌐 No install (in the browser)
+- Open the app in your phone or laptop browser: https://ayu998.github.io/PRO-VR/
+- The browser version is the basic version. **Real YouTube (login + feed) and real Brave Search** only work inside the Windows app.
 
 ---
 
-## 🎮 App kaise use kare
+## 📱 How to install the Android app
 
-### 📱 Phone / Android par
+1. Download `Pro-VR-Android.apk` from the link above.
+2. On your phone, open the APK from **Files → Downloads**.
+3. Android will ask to allow **"Install unknown apps"** → tap **Allow** → **Install** → **Open**.
+4. If Play Protect shows a warning, tap **More details → Install anyway**.
+5. When the app opens, tap **Start**. If it asks for camera permission, tap **Allow** (the app still runs in the **Space** world if you deny it).
+6. If an older Pro VR is already installed, the new APK installs directly over it.
 
-1. **Start** dabao → translucent **🏠 Main screen** khulti hai (yehi aapka Home screen hai).
-2. Tile tap karo — app **Main screen ki exact jagah** (wahi position, size aur zoom) par khulta hai aur Main screen uske peeche wait karti hai (delete / convert nahi hoti):
-   - **▶ YouTube** → welcome video ke saath YouTube window
+## 💻 How to install the Windows app
+
+1. Download `Pro-VR-Setup.exe`.
+2. If your browser says *"isn't commonly downloaded"* → open the download item's **⋯ → Keep**.
+3. If Windows shows **"Windows protected your PC"** → click **More info → Run anyway**. (This is a normal warning because the app is not code-signed yet.)
+4. The installer installs the app and creates **Pro VR** shortcuts on your Desktop and Start Menu.
+5. To uninstall: **Settings → Apps → Pro VR**.
+
+---
+
+## 🎮 How to use the app
+
+### 📱 On your phone / Android
+
+1. Tap **Start** → the translucent **🏠 Main screen** opens (this is your Home screen).
+2. Tap a tile — the app opens in the **Main screen's exact place** (same position, size and zoom) while the Main screen waits behind it (it is never deleted or converted):
+   - **▶ YouTube** → YouTube window with the welcome video
    - **🦁 Brave** → Brave search window
-   - **PS5 cast** → Mac / PC se cast karne ke liye
-   - Agar wo app pehle se open (ya minimized) hai → wahi app (video / cast state ke saath) Main ki jagah par wapas aa jaata hai, duplicate nahi banta.
-3. App ko **— (minimize)** ya **✕ (close)** karo → **wahi Main screen** turant wapas front par aa jaati hai, usi jagah par jahan aapne chhoda tha. Taskbar me minimized app dikhti hai, tap karke wapas kholo.
-4. **Search bar** me website ya search likho → **Go / Enter** → Brave app Main ki jagah par khulta hai (ya pehle se open Brave wahi results ke saath wapas aata hai); Main screen intact rehti hai.
-5. **⌂ Home** dabane par Main screen front par aa jaati hai (apps peeche khule rehte hain); **＋ Main screen** se aur Main screens add karo.
-6. Window ke header me **— □ ✕** = minimize, maximize / restore, close. Main screen ke andar finger se **upar / niche swipe** karo → tiles scroll hote hain.
+   - **PS5 cast** → for casting from a Mac / PC
+   - If that app is already open (or minimized) → the **same app window** (with its video / cast state) comes back in Main's place, with no duplicate.
+3. Minimize the app with **—** or close it with **✕** → the **same Main screen** comes right back to the front, in the same place where you left it. Minimized apps stay in the taskbar — tap one to restore it.
+4. Type a website or search in the **search bar** → **Go / Enter** → the Brave app opens in Main's place (or your existing Brave window comes back with the results); the Main screen stays intact.
+5. Tap **⌂ Home** to bring the Main screen to the front (apps stay open behind it); use **＋ Main screen** to add more Main screens.
+6. In the window header, **— □ ✕** = minimize, maximize / restore, close. Swipe **up / down** with one finger inside the Main screen to scroll its tiles.
 
 **Touch controls**
-- **One-finger drag** = window move karo
+- **One-finger drag** = move a window
 - **Two-finger pinch** = zoom in / out
-- **− / +** = window chhota / bada karo
-- **👆 Touch mode** = active screen ko bada karke andar tap / scroll / type karo; **Done** se wapas
-- **↗ Open in Brave** = real YouTube / Brave / Chrome app me kholo (phone par full website floating window me embed nahi hoti)
+- **− / +** = make a window smaller / bigger
+- **👆 Touch mode** = enlarge the active screen and tap / scroll / type inside it; **Done** goes back
+- **↗ Open in Brave** = open in the real YouTube / Brave / Chrome app (phones cannot embed the full website inside a floating window)
 - **📸 snapshot · 🔊 sound · 🎤 voice · ☰ Menu** = HUD buttons
-- **Wapas Main screen:** middle fingertip ko thumb se touch karo (index finger niche rakho), ya **Menu → 🏠 Main screen**
+- **Back to the Main screen:** touch your middle fingertip to your thumb (keep the index finger down), or **Menu → 🏠 Main screen**
 
-### 💻 Windows laptop par
+### 💻 On a Windows laptop
 
-1. **Start** dabao → **🏠 Main screen** khulti hai (yehi aapka Home screen hai).
-2. **▶ YouTube** ya **🦁 Brave** tile click karo → app wall par Main ke **bagal me** khulta hai aur Main screen wall par apni jagah par bani rehti hai; app pehle se open ho to wahi app front par aa jaata hai (duplicate nahi banta).
-3. **Search bar** me kuch likh ke **Enter / Go** dabao → Brave screen wall par khulti hai (ya khuli hui Brave wahi search karti hai); Main screen par hi rehti hai.
-4. Window ke top-right **— □ ✕** = minimize, maximize / restore, close. Minimize ya close karte hi **Main screen wapas active** ho jaati hai; minimize ki hui apps Main screen taskbar se wapas kholo.
-5. **Interact mode:** window ke andar click karo ya **F** dabao → real page me mouse / keyboard / login kaam karega. **Esc** ya **Done** se wapas 3D me.
-6. **Home** key (ya taskbar me **⌂ Home**) → kabhi bhi Main screen par wapas; khuli apps wall par peeche rehti hain.
-7. **🎥 Room / Space:** **V** dabao ya menu se badlo; Room ke liye camera Allow karo.
-8. **🎤 Voice:** mic dabao aur bolo — "open YouTube lofi songs", "open github.com", "search quantum physics".
-9. **✋ Hands:** webcam ke saamne haath dikhao — pinch = click, pinch + drag = move, open palm slide = scroll.
+1. Tap **Start** → the **🏠 Main screen** opens (this is your Home screen).
+2. Click the **▶ YouTube** or **🦁 Brave** tile → the app opens on the wall **next to Main**, and the Main screen stays on the wall as your home screen; if the app is already open, the same app comes to the front (no duplicate).
+3. Type something in the **search bar** and press **Enter / Go** → a Brave screen opens on the wall (or your open Brave runs that search); the Main screen stays in place.
+4. Top-right **— □ ✕** = minimize, maximize / restore, close. As soon as you minimize or close an app, the **Main screen becomes the active screen again**; restore minimized apps from the Main screen taskbar.
+5. **Interact mode:** click inside a window or press **F** → mouse / keyboard / login work inside the real page. **Esc** or **Done** returns to 3D.
+6. **Home** key (or **⌂ Home** in the taskbar) → back to the Main screen at any time; open apps stay behind on the wall.
+7. **🎥 Room / Space:** press **V** or switch from the menu; allow camera access for Room.
+8. **🎤 Voice:** click the mic and speak — "open YouTube lofi songs", "open github.com", "search quantum physics".
+9. **✋ Hands:** show your hand in front of the webcam — pinch = click, pinch + drag = move, open palm slide = scroll.
 
 **Keyboard shortcuts:** `Home` Main screen · `F` Interact · `Esc` back · `Space` play/pause · `← →` seek · `Y` new YouTube · `B` new Brave · `M` menu · `R` recenter · `V` room/space · `G` voice · `H` help.
 
 ---
 
-## ⚠️ Zaroori baatein
+## ⚠️ Important notes
 
-- **Phone par real YouTube / Brave full website floating window me nahi khulti** (sites embed block karti hain) — isliye wahan YouTube player / Brave panel dikhta hai aur **↗ Open in Brave** real app kholta hai. Real in-window sites **Windows app** me milte hain.
-- **Camera optional hai:** permission deny karo ya camera slow ho to app **Space** world me turant chalu ho jata hai. Room world sirf live camera ke saath chalta hai.
-- **Android app na chale to:** Play Store se **Android System WebView** aur **Chrome** update karo (Android 7.0+ chahiye).
-- **Windows warning:** app code-signed nahi hai, isliye SmartScreen "Unknown publisher" dikhata hai — **More info → Run anyway** se install hota hai.
-- Aapka data, camera aur mic phone / PC par hi rehta hai.
+- **On phones, the full real YouTube / Brave websites cannot be embedded inside a floating window** (the sites block embedding) — so those windows show the YouTube player / Brave panel, and **↗ Open in Brave** opens the real app. Real in-window websites are available in the **Windows app**.
+- **Camera is optional:** if you deny permission or the camera is slow, the app starts right away in the **Space** world. The Room world only runs with a live camera.
+- **If the Android app does not run:** update **Android System WebView** and **Chrome** from the Play Store (Android 7.0+ required).
+- **Windows warning:** the app is not code-signed, so SmartScreen shows "Unknown publisher" — install with **More info → Run anyway**.
+- Your data, camera and mic stay on your phone / PC.
