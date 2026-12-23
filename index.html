@@ -614,7 +614,7 @@ html.desk.interact-on .panel:not(.mainwin) > .wctl,.panel.flatFocus > .wctl{disp
 .panel.mainwin .mhead .wctl button{width:36px;height:31px;font-size:15px;border-radius:9px}
 /* phone tuning for the Main screen (same 16:9 window design, body scrolls in portrait) */
 html:not(.desk) .panel.mainwin{padding:10px 10px 10px;border-radius:20px;touch-action:pan-y}
-html:not(.desk) .panel.mainwin .mhead{margin-bottom:6px;min-height:34px;gap:7px}
+html:not(.desk) .panel.mainwin .mhead{margin-bottom:6px;min-height:34px;gap:7px;touch-action:none}   /* the header is the drag handle: a vertical finger drag must move the window, not scroll the page */
 html:not(.desk) .panel.mainwin .mtitle b{font-size:16px}
 html:not(.desk) .panel.mainwin .mtag{font-size:9px;padding:2px 7px}
 html:not(.desk) .panel.mainwin .mhClock{font-size:14px}
@@ -2051,8 +2051,8 @@ function mainMarkup(w){
   ];
   return `<div class="mhead"><div class="mtitle"><b>🏠 Pro VR</b><span class="mtag">MAIN SCREEN</span></div><span class="mhClock">--:--</span>${WCTL_HTML}</div>
     <div class="mbody">
-      <div class="mSearch"><input class="mQ" placeholder="Search with Brave or type a website…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search"><button class="mGoB" data-act="mGo" title="Open in a new Brave screen">Go</button></div>
-      <div class="mSec"><span>Apps</span><i>open in its own floating screen</i></div>
+      <div class="mSearch"><input class="mQ" placeholder="Search with Brave or type a website…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search"><button class="mGoB" data-act="mGo" title="Open in Brave — this screen becomes Brave">Go</button></div>
+      <div class="mSec"><span>Apps</span><i>opens in this screen — Home brings Main back</i></div>
       <div class="mGrid mApps">
         ${apps.map(([k, cls, ic, name, sub]) => `<button class="mTile ${cls}" data-act="mOpen" data-kind="${k}" title="Open ${name}"><b>${ic}</b><span>${name}<small>${sub}</small></span></button>`).join('')}
         <button class="mTile nm" data-act="mNew" data-kind="main" title="Add another Main screen"><b>＋</b><span>New main screen<small>Add another translucent home launcher</small></span></button>
@@ -2073,9 +2073,12 @@ function navInput(w, text){
   if (!v){ toast('Say or type a website or search'); return; }
   if (w.kind === 'youtube') ytOpenInput(w, v, false); else chAddr(w, v);
 }
-function makeWindow(kind, opts = {}){
-  const def = WIN_DEF[kind] || WIN_DEF.chrome;
-  const w = {id: 'w' + (++winSeq), kind, opts, nav: {url: '', title: '', loading: false, fail: false}};
+/* per-kind state + panel HTML (used by makeWindow and by the Main → app conversion) */
+function prepWinKind(w, opts = {}){
+  const kind = w.kind;
+  w.opts = opts;
+  w.nav = {url: '', title: '', loading: false, fail: false};
+  delete w.wv; delete w.yt; delete w.ch; delete w.startUrl;
   if (kind === 'youtube' || kind === 'chrome') w.mode = HAS_WV ? 'wv' : 'frame'; else w.mode = 'frame';
   let html = '';
   if (kind === 'youtube'){
@@ -2087,24 +2090,28 @@ function makeWindow(kind, opts = {}){
     w.startUrl = w.mode === 'wv' ? (opts.url || CH_HOME) : '';
     html = chromeMarkup(w);
   } else if (kind === 'ps5'){
+    w.startUrl = '';
     html = psMarkup();
-  } else if (kind === 'main'){
+  } else {
+    w.startUrl = '';
     html = mainMarkup(w);
   }
   w.nav.url = w.startUrl || '';
-  const o = makePanel(html, isDesk ? def.width : phoneWinW(), def.cls, def.dist);
-  w.o = o; w.el = o.element;
-  o.userData.win = w; o.userData.kind = kind; o.userData.pid = w.id;
-  o.userData.dist = opts.dist || def.dist; o.userData.baseDist = o.userData.dist;
+  return html;
+}
+function addPanelChrome(o, kind){
   o.element.insertAdjacentHTML('beforeend', '<div class="pctl"><button data-act="pSmall" aria-label="Smaller">−</button><button data-act="pBig" aria-label="Bigger">+</button></div>');
   if (kind !== 'main') o.element.insertAdjacentHTML('beforeend', WCTL_HTML);   // laptop caption buttons: — □ ✕ (top-right; the Main screen has its own inside its header)
   if (isDesk){ const fb = o.element.querySelector('.bbar [data-act="flat"]'); if (fb) fb.textContent = '🖱 Interact'; }
-  wins.push(w);
-  if (kind === 'youtube' || kind === 'chrome'){
+}
+/* inputs, webview and content wiring for a freshly created or just-converted window */
+function wireWindow(w, opts = {}){
+  const o = w.o; if (!o) return;
+  if (w.kind === 'youtube' || w.kind === 'chrome'){
     const addr = q(o, '.waddr');
     if (addr) addr.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); const v = addr.value.trim(); addr.blur(); navInput(w, v); } else if (e.key === 'Escape'){ addr.blur(); e.stopPropagation(); } });
     if (w.mode === 'wv') wireWebview(w);
-    else if (kind === 'youtube'){
+    else if (w.kind === 'youtube'){
       ytInitChips(w);
       const inp = q(o, '.yq');
       if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); const v = inp.value.trim(); inp.blur(); if (v) ytOpenInput(w, v, false); } else if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); inp.blur(); } });
@@ -2118,14 +2125,26 @@ function makeWindow(kind, opts = {}){
       if (opts.url) setTimeout(() => { try { chAddr(w, opts.url); } catch {} }, 0);
     }
   }
-  if (kind === 'main'){
+  if (w.kind === 'main'){
     const inp = q(o, '.mQ');
     if (inp) inp.addEventListener('keydown', e => {
-      if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); const v = inp.value.trim(); inp.value = ''; inp.blur(); mainSearch(v); }
+      if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); const v = inp.value.trim(); inp.value = ''; inp.blur(); mainSearch(v, w); }
       else if (e.key === 'Escape'){ inp.blur(); e.stopPropagation(); }
     });
   }
   if (w.mode === 'wv') requestAnimationFrame(() => { try { syncNav(w); } catch {} });
+}
+function makeWindow(kind, opts = {}){
+  const def = WIN_DEF[kind] || WIN_DEF.chrome;
+  const w = {id: 'w' + (++winSeq), kind, opts};
+  const html = prepWinKind(w, opts);
+  const o = makePanel(html, isDesk ? def.width : phoneWinW(), def.cls, def.dist);
+  w.o = o; w.el = o.element;
+  o.userData.win = w; o.userData.kind = kind; o.userData.pid = w.id;
+  o.userData.dist = opts.dist || def.dist; o.userData.baseDist = o.userData.dist;
+  addPanelChrome(o, kind);
+  wins.push(w);
+  wireWindow(w, opts);
   return w;
 }
 function addWindow(kind, opts = {}){
@@ -2171,13 +2190,13 @@ function closeWindow(o){
 function resetWindows(){
   for (const w of wins.slice()) closeWindow(w.o);
   if (isDesk){
-    // laptop (v1.0.5): the translucent Main screen launcher is the home screen; app windows open next to it on the wall
+    // laptop (v1.0.5): the translucent Main screen launcher is the home screen; tapping an app tile turns the Main screen into that app on the wall
     info.element.hidden = true;
     const m = addWindow('main', {silent: true});
     deskArrangeVisible();
     deskActive = m.o;
   } else {
-    // phone (v1.0.6): the translucent Main screen launcher is the home screen here too — tapping a tile opens YouTube / Brave in its own screen
+    // phone (v1.0.6/7): the translucent Main screen launcher is the home screen here too — tapping a tile turns the Main screen itself into YouTube / Brave
     addWindow('main', {silent: true});
   }
   layoutDirty = true; syncDock();
@@ -2349,9 +2368,104 @@ function toggleTask(w){
   if (w.o.element.hidden) return restoreWindow(w);
   return minimizeWindow(w.o);
 }
-function openAppFromMain(kind){
+/* ---------- v1.0.7: tapping an app tile turns the tapped Main screen itself into that app window (no extra window) ---------- */
+function frontMainWin(){   // the Main screen a tile tap / search converts: the active one if it is a Main, else the latest visible Main
+  const ok = w => !!(w && w.kind === 'main' && w.o && !w.o.element.hidden);
+  if (isDesk && ok(winOf(deskActive))) return winOf(deskActive);
+  if (!isDesk && ok(winOf(lastFront))) return winOf(lastFront);
+  const vis = mainWins().filter(ok);
+  return vis[vis.length - 1] || null;
+}
+function winSlotOf(o){   // phone: remember the exact slot so the converted / adopted window lands right where the Main screen was
+  return {pos: o.position.clone(), quat: o.quaternion.clone(), dist: o.userData.dist, baseDist: o.userData.baseDist,
+    frac: o.userData.frac, hfrac: o.userData.hfrac, fitCustom: o.userData.fitCustom, roll: o.userData.roll || 0, maxed: o.userData.maxed || null};
+}
+function applyWinSlot(o, s){
+  if (!o) return;
+  if (isDesk || !s){ syncWinCtl(o); return; }
+  o.userData.dist = s.dist; o.userData.baseDist = s.baseDist !== undefined ? s.baseDist : s.dist;
+  o.userData.frac = s.frac; o.userData.hfrac = s.hfrac; o.userData.fitCustom = s.fitCustom;
+  o.userData.roll = s.roll || 0; o.userData.maxed = s.maxed || null;
+  o.position.copy(s.pos); o.quaternion.copy(s.quat);
+  if (o.userData.maxed) applyWinMax(o);
+  else { o.element.classList.remove('maxed'); phoneApply(o); }
+  syncWinCtl(o);
+}
+function beforeMainGone(mainW){
+  const o = mainW.o;
+  if (flatO === o) flatOff();
+  if (drag && drag.o === o) endDrag();
+  if (touchPinch && touchPinch.o === o) touchPinch = null;
+  if (hoverEl && o.element.contains(hoverEl)) setHover(null);
+  if (wvFs && wvFs.o === o) setWvFull(o, false);
+}
+function appToast(kind, verb){
+  return (kind === 'youtube' ? '▶ ' : kind === 'chrome' ? '🦁 ' : kind === 'ps5' ? '🎮 ' : '') + (WIN_LABEL[kind] || 'App') + ' ' + verb;
+}
+/* Main → app in place: same panel object, same slot / size; only the body and the wire change */
+function convertMainToApp(mainW, kind, opts = {}){
+  if (!mainW || mainW.kind !== 'main' || !mainW.o) return null;
+  kind = WIN_DEF[kind] && kind !== 'main' ? kind : 'chrome';
+  const o = mainW.o;
+  beforeMainGone(mainW);
+  const slot = isDesk ? null : winSlotOf(o);
+  o.element.classList.remove('mainwin', 'aim', 'held', 'flatFocus', 'ytBrowseOn');
+  mainW.kind = kind; mainW.fresh = false;
+  o.userData.kind = kind;
+  o.element.innerHTML = prepWinKind(mainW, opts);
+  addPanelChrome(o, kind);
+  wireWindow(mainW, opts);
+  if (isDesk){
+    front(o);               // active screen + caption state
+    deskArrangeVisible();   // re-tidy the wall (it also re-fits a maximized window)
+    deskActive = o;
+  } else {
+    front(o);               // bring to front (pushes the other phone windows back)
+    applyWinSlot(o, slot);  // …then restore the Main screen's exact slot (position, zoom, roll, maximized)
+  }
+  layoutDirty = true; syncDock();
+  if (!opts.silent) toast(appToast(kind, 'opened in this screen'));
+  return mainW;
+}
+/* that app is already open (visible or minimized): move it into the tapped Main screen's slot and close the Main silently */
+function adoptIntoMainSlot(mainW, ex, opts = {}){
+  if (!mainW || !ex || !ex.o || !mainW.o) return ex || null;
+  const kind = ex.kind, mo = mainW.o, eo = ex.o;
+  beforeMainGone(mainW);
+  if (flatO === eo) flatOff();
+  if (drag && drag.o === eo) endDrag();
+  const slot = isDesk ? null : winSlotOf(mo);
+  closeWindow(mo);           // the tapped Main screen goes away silently
+  eo.element.hidden = false; ex.fresh = false;
+  if (isDesk){
+    front(eo);
+    deskArrangeVisible();
+    deskActive = eo;
+  } else {
+    front(eo);
+    applyWinSlot(eo, slot);
+  }
+  layoutDirty = true; syncDock();
+  if (!opts.silent) toast(appToast(kind, 'brought into this screen'));
+  return ex;
+}
+function pickExisting(kind, mainW){
+  const same = wins.filter(w => w.kind === kind && w !== mainW);
+  if (!same.length) return null;
+  const vis = same.filter(w => !w.o.element.hidden);
+  return vis.find(w => w.o === lastFront || w.o === deskActive) || vis[vis.length - 1] || same[same.length - 1];
+}
+function openAppFromMain(kind, mainW){
   if (!WIN_DEF[kind]) kind = 'chrome';
   if (kind === 'main') return addWindow('main', {silent: true});
+  if (mainW && (mainW.kind !== 'main' || !mainW.o)) mainW = null;
+  if (!mainW) mainW = frontMainWin();
+  if (mainW){
+    const ex = pickExisting(kind, mainW);
+    if (ex) return adoptIntoMainSlot(mainW, ex);
+    return convertMainToApp(mainW, kind);
+  }
+  // no Main screen around (API / voice): old behaviour — restore or open a separate app screen
   const same = wins.filter(w => w.kind === kind), hid = same.filter(w => w.o.element.hidden);
   let w;
   if (hid.length){
@@ -2366,10 +2480,17 @@ function openAppFromMain(kind){
   }
   return w;
 }
-function mainSearch(text){
+function mainSearch(text, mainW){
   const v = String(text || '').trim();
   if (!v){ toast('Type something to search Brave, or a website'); return null; }
-  const w = addWindow('chrome', {silent: true});
+  if (mainW && (mainW.kind !== 'main' || !mainW.o)) mainW = null;
+  if (!mainW) mainW = frontMainWin();
+  let w = null;
+  if (mainW){
+    const ex = pickExisting('chrome', mainW);
+    w = ex ? adoptIntoMainSlot(mainW, ex, {silent: true}) : convertMainToApp(mainW, 'chrome', {silent: true});
+  }
+  if (!w) w = addWindow('chrome', {silent: true});
   chAddr(w, v);
   toast('🦁 Brave — ' + _vShort(v, 44));
   return w;
@@ -3271,8 +3392,8 @@ function toggleMenu(v){
   menu.hidden = v === undefined ? !menu.hidden : !v;
   if (!menu.hidden){ hideCtx(); hideAddPop(); if (isDesk && flatO) flatOff(); }
 }
-let toastT;
-function toast(t, ms = 2200){ const el = $('#toast'); if (!el) return; el.textContent = t; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => el.style.opacity = 0, ms); }
+let toastT, toastAt = 0;
+function toast(t, ms = 2200){ const el = $('#toast'); if (!el) return; el.textContent = t; el.style.opacity = 1; toastAt = performance.now(); clearTimeout(toastT); toastT = setTimeout(() => el.style.opacity = 0, ms); }
 const buzz = (ms = 7) => { if (isDesk) return; try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
 /* ---------- right-click menu for hands: point with the index finger, touch middle fingertip to thumb ---------- */
 const ctxEl = $('#ctxMenu');
@@ -3435,13 +3556,13 @@ const acts = {
   ctxPick: e => ctxRunItem(e), ctxClose: () => hideCtx(),
   /* ---- multi-window ---- */
   home: () => goHome(),
-  mOpen: e => openAppFromMain(e.dataset.kind || 'chrome'),
+  mOpen: e => openAppFromMain(e.dataset.kind || 'chrome', winFromEvent(e)),
   mNew: e => { const k = e.dataset.kind && WIN_DEF[e.dataset.kind] ? e.dataset.kind : 'main'; addWindow(k); },
   mGo: e => {
     const p = e.closest('.panel'), inp = p ? p.querySelector('.mQ') : null, v = inp ? inp.value.trim() : '';
     if (inp) inp.blur();
     if (!v) return toast('Type a website or search');
-    inp.value = ''; mainSearch(v);
+    inp.value = ''; mainSearch(v, winFromEvent(e));
   },
   task: e => { const w = findWinById(e.dataset.id); if (w) toggleTask(w); },
   newScreen: e => { addWindow(e.dataset.kind || 'chrome'); hideAddPop(); },
@@ -5399,7 +5520,8 @@ function loop(now){
           perfStep++; slowSecs = 0;
           DPR = Math.min(devicePixelRatio || 1, baseDpr());
           resize(); phoneApplyAll();
-          if (perfStep === 1) toast('⚡ Auto-smooth on: lower resolution to keep hand control snappy');
+          /* don't stomp on a just-shown message (e.g. tile/search feedback) */
+          if (perfStep === 1 && performance.now() - toastAt > 1200) toast('⚡ Auto-smooth on: lower resolution to keep hand control snappy');
         }
       }
     }
@@ -5605,7 +5727,7 @@ $('#go').addEventListener('click', async () => {
 /* tiny test hook — lets automated checks inspect state & press buttons (harmless) */
 window.__skv = {
   acts, run, addWindow, closeWindow, closeAllWindows, resetWindows, showAllScreens, bringAllHere, openInWindow,
-  goHome, openAppFromMain, mainSearch, mainWins, findWinById, toggleTask, syncTaskbars, minimizeWindow, restoreWindow, applyWinMax, unmaxWindow, toggleWinMax,
+  goHome, openAppFromMain, mainSearch, convertMainToApp, adoptIntoMainSlot, mainWins, findWinById, toggleTask, syncTaskbars, minimizeWindow, restoreWindow, applyWinMax, unmaxWindow, toggleWinMax,
   startVoice, stopVoice, voiceRoute, setSmooth, layout, phoneApplyAll, phoneRelayout, phoneKeepOnScreen, applyPhoneOrientation, phoneClampPanel, saveLayout, restoreLayout, setWorld, setSpaceScene, setMode,
   flatOn, flatOff, snapshot, addObject, ytOpenInput, ytNewSearch, ytLoad, ytSetBrowse, chAddr, chRender, chHome, chBackFwd, chReload,
   navInput, resizeP, syncDock, handle, deskHandle, focusToggle, hideRing, toggleMenu, toggleHelp, openExternal, braveAppIntent, loadWeather,
